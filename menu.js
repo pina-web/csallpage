@@ -41,6 +41,10 @@ window.ARTE_MENU = {
     {
      "t": "카드뉴스 생성기",
      "u": "https://pina-web.github.io/artedesign/"
+    },
+    {
+     "t": "HWP파일·PPT편집기",
+     "u": "https://pina-web.github.io/hangul/"
     }
    ]
   },

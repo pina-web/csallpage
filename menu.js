@@ -95,8 +95,7 @@ window.ARTE_MENU = {
     },
     {
      "t": "비즈엠 발송방법",
-     "u": "https://pina-web.github.io/bzm/",
-     "new": 1
+     "u": "https://pina-web.github.io/bzm/"
     },
     {
      "t": "PPT 매뉴얼 (업로드예정)",

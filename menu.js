@@ -48,8 +48,7 @@ window.ARTE_MENU = {
     },
     {
      "t": "시공 업무달력",
-     "u": "https://pina-web.github.io/arteplan/",
-     "pw": "100"
+     "u": "https://pina-web.github.io/arteplan/"
     }
    ]
   },

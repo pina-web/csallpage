@@ -48,9 +48,8 @@ window.ARTE_MENU = {
     },
     {
      "t": "시공 업무달력",
-     "u": "",
-     "pw": "100",
-     "soon": 1
+     "u": "https://pina-web.github.io/arteplan/",
+     "pw": "100"
     }
    ]
   },
@@ -86,6 +85,42 @@ window.ARTE_MENU = {
     {
      "t": "필수 업무 매뉴얼",
      "u": "https://pina-web.github.io/csallpage/manual/"
+    },
+    {
+     "t": "해피톡 매뉴얼",
+     "u": "https://pina-web.github.io/csallpage/manual/#happytalk",
+     "nb": 1
+    },
+    {
+     "t": "견적서 작성법 매뉴얼",
+     "u": "https://pina-web.github.io/csallpage/manual/#estimate",
+     "nb": 1
+    },
+    {
+     "t": "A/S 취소·환불 매뉴얼",
+     "u": "https://pina-web.github.io/csallpage/manual/#as",
+     "nb": 1
+    },
+    {
+     "t": "신신페이 사용법",
+     "u": "https://pina-web.github.io/csallpage/manual/#pay",
+     "nb": 1
+    },
+    {
+     "t": "비즈엠 발송방법",
+     "u": "https://pina-web.github.io/csallpage/manual/#bzm",
+     "nb": 1
+    },
+    {
+     "t": "상담원용 시공가이드 (사내전용)",
+     "u": "https://pina-web.github.io/csallpage/manual/#guide",
+     "nb": 1
+    },
+    {
+     "t": "PPT 매뉴얼 (업로드예정)",
+     "u": "",
+     "soon": 1,
+     "nb": 1
     }
    ]
   },
@@ -140,9 +175,8 @@ window.ARTE_MENU = {
    "id": "guide",
    "t": "상담원용 시공가이드",
    "d": "상담에 필요한 시공 지식 (사내 전용)",
-   "u": "",
-   "pw": "100",
-   "soon": 1
+   "u": "https://pina-web.github.io/arteguide/",
+   "pw": "100"
   },
   {
    "id": "ppt",
@@ -243,7 +277,23 @@ window.ARTE_MENU = {
     document.head && document.head.appendChild(st);
   }
 
-  function boot(){ hideBarInFrame(); guardSelf(); }
+  /* 메뉴 항목에 "nb": 1 이 있으면 상단 바에서만 감춘다 (메인 목차에는 그대로) */
+  function trimBar(){
+    var hide = [];
+    (M.groups||[]).forEach(function(g){ (g.items||[]).forEach(function(it){ if(it.nb && it.u) hide.push(key(it.u)); }); });
+    if(!hide.length) return;
+    var bar = document.getElementById('arteBar');
+    if(!bar) return;
+    [].slice.call(bar.querySelectorAll('a.ab-b,span.ab-b')).forEach(function(el){
+      var u = el.getAttribute('href') || '';
+      var k = u ? key(u) : '';
+      var t = (el.textContent||'').trim();
+      var off = !u && /업로드예정|준비중/.test(t);
+      if((k && hide.indexOf(k)>=0) || (off && /PPT 매뉴얼/.test(t))) el.remove();
+    });
+  }
+
+  function boot(){ hideBarInFrame(); trimBar(); guardSelf(); }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 

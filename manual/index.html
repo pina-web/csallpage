@@ -233,6 +233,14 @@ window.arteNavSet();
       });
       [].forEach.call(doc.querySelectorAll('script[src]'),function(x){ if((x.getAttribute('src')||'').indexOf('menu.js')>=0) x.remove(); });
 
+      /* 매뉴얼 안의 사진은 'img/..' 같은 상대 주소라서 기준 주소를 원래 매뉴얼 폴더로 잡아준다 */
+      try{
+        var dir=new URL(srcOf(m.u), location.href).href.replace(/[^/]*$/,'');
+        var ob=document.querySelector('base'); if(ob) ob.remove();
+        var bs=document.createElement('base'); bs.href=dir;
+        document.head.insertBefore(bs, document.head.firstChild);
+      }catch(e){}
+
       var body=$('amBody');
       [].forEach.call(doc.head.querySelectorAll('style,link[rel=stylesheet]'),function(st){ body.appendChild(st.cloneNode(true)); });
       var scripts=[];
@@ -271,7 +279,7 @@ window.arteNavSet();
       return;
     }
     go();
-    function go(){ history.replaceState(null,'','#'+id); load(m); }
+    function go(){ history.replaceState(null,'',location.pathname+'#'+id); load(m); }
   }
 
   document.addEventListener('click',function(e){

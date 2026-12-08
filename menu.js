@@ -111,9 +111,9 @@ window.ARTE_MENU = {
      "nb": 1
     },
     {
-     "t": "상담원용 시공가이드 (사내전용)",
-     "u": "https://pina-web.github.io/csallpage/manual/#guide",
-     "nb": 1
+     "t": "상담원용 시공가이드",
+     "u": "https://pina-web.github.io/arteguide/",
+     "pw": "100"
     },
     {
      "t": "PPT 매뉴얼 (업로드예정)",
@@ -173,9 +173,10 @@ window.ARTE_MENU = {
   {
    "id": "guide",
    "t": "상담원용 시공가이드",
-   "d": "상담에 필요한 시공 지식 (사내 전용)",
+   "d": "상담에 필요한 시공 지식 (사내 전용) · 별도 페이지",
    "u": "https://pina-web.github.io/arteguide/",
-   "pw": "100"
+   "pw": "100",
+   "ext": 1
   },
   {
    "id": "ppt",

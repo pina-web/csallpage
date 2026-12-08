@@ -28,7 +28,10 @@
     border-bottom:1px solid var(--am-line);margin:0 0 26px;padding:4px 0 0
   }
   .am-sidetitle{display:none}
-  .am-side nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-bottom:0}
+  .am-side{display:flex;align-items:center;gap:12px}
+  .am-side nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-bottom:0;flex:1;min-width:0}
+  .am-sidetools{display:flex;gap:7px;flex:none;padding:0 0 2px}
+  .am-sidetools .am-chip{height:32px;font-size:12.5px;padding:0 12px}
   .am-side nav::-webkit-scrollbar{display:none}
   .am-cat{
     flex:none;border:0;border-bottom:2px solid transparent;background:none;padding:11px 15px 10px;
@@ -138,21 +141,21 @@ window.arteNavSet();
 })();</script>
 <!--/ARTE-BAR-->
 <div class="am-page">
-  <div class="am-top">
+  <div class="am-top" id="amHead">
     <div>
       <div class="am-ttl"><span class="am-brand">ARTE</span><h1>필수 업무 매뉴얼</h1></div>
       <div class="am-sub">CS TEAM · ESSENTIAL MANUALS</div>
     </div>
-    <div class="am-tools">
-      <button class="am-chip" id="amHome">처음 화면</button>
-      <a class="am-chip dark" id="amNew" href="#" target="_blank" rel="noopener" hidden>원본 페이지 ↗</a>
-    </div>
+    <div class="am-tools"></div>
   </div>
-  <hr class="am-rule">
+  <hr class="am-rule" id="amRule">
   <div class="am-grid">
     <aside class="am-side">
-      <div class="am-sidetitle">MANUAL INDEX</div>
       <nav id="amMenu"></nav>
+      <div class="am-sidetools">
+        <button class="am-chip" id="amHome" hidden>← 전체 목록</button>
+        <a class="am-chip dark" id="amNew" href="#" target="_blank" rel="noopener" hidden>원본 페이지 ↗</a>
+      </div>
     </aside>
     <section class="am-host" id="amHost"></section>
   </div>
@@ -198,7 +201,8 @@ window.arteNavSet();
 
   function home(){
     cur=null; renderMenu();
-    $('amNew').hidden=true;
+    $('amNew').hidden=true; $('amHome').hidden=true;
+    $('amHead').hidden=false; $('amRule').hidden=false;
     document.title='필수 업무 매뉴얼';
     $('amHost').innerHTML='<p class="am-lead">업무에 꼭 필요한 매뉴얼을 한곳에 모았습니다. 왼쪽 목록이나 아래 카드를 누르면 이 화면에서 바로 이어 볼 수 있습니다.</p>'
       +'<div class="am-cards">'+MAN.map(function(m,i){
@@ -215,10 +219,8 @@ window.arteNavSet();
     cur=m; renderMenu();
     document.title=m.t+' · 필수 업무 매뉴얼';
     $('amNew').hidden=false; $('amNew').href=m.u;
-    $('amHost').innerHTML='<div class="am-crumb"><b>'+esc(m.t)+'</b><span>'+esc(m.d||'')+'</span>'
-      +'<span class="sp"><button class="am-chip" id="amBack">← 전체 목록</button></span></div>'
-      +'<div class="am-load">매뉴얼을 불러오는 중…</div><div class="am-body" id="amBody"></div>';
-    $('amBack').onclick=function(){ location.hash=''; home(); window.scrollTo(0,0); };
+    $('amHead').hidden=true; $('amRule').hidden=true; $('amHome').hidden=false;
+    $('amHost').innerHTML='<div class="am-load">매뉴얼을 불러오는 중…</div><div class="am-body" id="amBody"></div>';
 
     fetch(srcOf(m.u),{cache:'no-store'}).then(function(r){
       if(!r.ok) throw new Error('HTTP '+r.status);
@@ -277,6 +279,7 @@ window.arteNavSet();
     if(b&&b.dataset.id){ open(b.dataset.id); }
   });
   $('amHome').onclick=function(){ if(cur){ location.hash=''; location.reload(); } else home(); };
+  if(location.hash) { $('amHead').hidden=true; $('amRule').hidden=true; }
   window.addEventListener('hashchange',function(){
     var id=(location.hash||'').replace('#','');
     if(!id){ if(cur) location.reload(); return; }

@@ -3,6 +3,7 @@
  이 파일 하나만 바꾸면 메인 목차와 모든 페이지의 상단 바 버튼이 함께 바뀝니다.
    t: 버튼 글씨   u: 주소(https://… 또는 happytalk/ 처럼 사이트 기준 경로, 비우면 준비중)
    soon:1 준비중   w:1 별도 창으로 열기   new:1 NEW 표시   nb:1 (그룹에) 상단 바에는 숨김
+   nm:1 메인 목차에는 숨김(상단 바에만 표시)
  메인 목차 오른쪽 아래 '메뉴 편집'에서 버튼을 눌러 편집한 뒤 menu.js를 내려받아 교체해도 됩니다.
 ============================================================ */
 window.ARTE_MENU = {
@@ -48,7 +49,8 @@ window.ARTE_MENU = {
     },
     {
      "t": "시공 업무달력",
-     "u": "https://pina-web.github.io/csallpage/plan/"
+     "u": "https://pina-web.github.io/csallpage/plan/",
+     "nb": 1
     }
    ]
   },
@@ -109,6 +111,11 @@ window.ARTE_MENU = {
      "t": "비즈엠 발송방법",
      "u": "https://pina-web.github.io/csallpage/manual/#bzm",
      "nb": 1
+    },
+    {
+     "t": "시공 업무달력",
+     "u": "https://pina-web.github.io/csallpage/plan/",
+     "nm": 1
     },
     {
      "t": "상담원용 시공가이드",
@@ -279,18 +286,19 @@ window.ARTE_MENU = {
 
   /* 메뉴 항목에 "nb": 1 이 있으면 상단 바에서만 감춘다 (메인 목차에는 그대로) */
   function trimBar(){
-    var hide = [];
-    (M.groups||[]).forEach(function(g){ (g.items||[]).forEach(function(it){ if(it.nb && it.u) hide.push(key(it.u)); }); });
-    if(!hide.length) return;
     var bar = document.getElementById('arteBar');
     if(!bar) return;
-    [].slice.call(bar.querySelectorAll('a.ab-b,span.ab-b')).forEach(function(el){
-      var u = el.getAttribute('href') || '';
-      var k = u ? key(u) : '';
-      var t = (el.textContent||'').trim();
-      var off = !u && /업로드예정|준비중/.test(t);
-      if((k && hide.indexOf(k)>=0) || (off && /PPT 매뉴얼/.test(t))) el.remove();
+    var box = bar.querySelector('.ab-items') || bar;
+    var els = [].slice.call(box.querySelectorAll('a.ab-b,span.ab-b'));
+    var k = 0, kill = [];
+    (M.groups||[]).forEach(function(g){
+      if(g.nb) return;
+      (g.items||[]).forEach(function(it){
+        var el = els[k++];
+        if(el && it.nb) kill.push(el);      /* 같은 주소가 다른 자리에 또 있어도 이 자리만 지운다 */
+      });
     });
+    kill.forEach(function(el){ el.remove(); });
   }
 
   function boot(){ hideBarInFrame(); trimBar(); guardSelf(); }
